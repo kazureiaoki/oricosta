@@ -4,6 +4,7 @@
 
 /* Папка media рядом с этим файлом: пути работают с любой страницы */
 var M = document.currentScript.src.replace(/sajt\.js[^/]*$/, '') + 'media/';
+var MV = '?v=5';
 var LANG = (location.pathname.match(/\/(da|es)\//) || [])[1] || 'en';
 
 /* ---------- Общее для всех языков ---------- */
@@ -39,9 +40,9 @@ var DOLGO = {
 
 var FOTO = {
   small: ['fiat-punto', 'fiat', 'citroen-c3'],
-  medium: ['ford-focus', 'citroen-xsara-1', 'peugeot-307', 'ford-focus-blue', 'ford-focus-sedan-5201', 'red-ford-focus', 'citroen-c4', 'ford-focus-4377'],
+  medium: ['ford-focus', 'citroen-xsara-1', 'peugeot-307', 'ford-focus-blue', 'red-ford-focus', 'citroen-c4', 'ford-focus-4377'],
   family: ['seat-ibiza-1', 'ford-c-max', 'ford-focus-1-1'],
-  automatic: ['ford-focus-4701', 'ford-focus-aut', 'ford-focus-blaa-1', 'peugeot-7-personer', 'ford-focus-1-1']
+  automatic: ['ford-focus-4701', 'ford-focus-blaa-1', 'peugeot-7-personer', 'ford-focus-1-1']
 };
 var MODELI = {
   small: 'Citroën C3, Fiat Panda, Fiat Punto',
@@ -50,6 +51,26 @@ var MODELI = {
   automatic: 'Ford Focus, Peugeot'
 };
 var RYAD = [['family', 'seat-ibiza-1'], ['small', 'fiat-punto'], ['medium', 'red-ford-focus'], ['automatic', 'ford-focus-4701'], ['small', 'fiat']];
+
+/* Авторы фотографий машин (Wikimedia Commons): файл, модель, автор, лицензия, ссылка на лицензию, страница файла */
+var AVTORY = [
+  ['citroen-c3', 'Citroën C3', 'Rudolf Stricker', 'CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/', 'https://commons.wikimedia.org/wiki/File:Citroen_C3_front_20071129.jpg'],
+  ['fiat', 'Fiat Panda', 'Pava', 'CC BY-SA 3.0 it', 'https://creativecommons.org/licenses/by-sa/3.0/it/', 'https://commons.wikimedia.org/wiki/File:%22_13_-_ITALY_-_Fiat_Panda_melanzana.jpg'],
+  ['fiat-punto', 'Fiat Punto', 'Corvettec6r', 'CC0', 'https://creativecommons.org/publicdomain/zero/1.0/', 'https://commons.wikimedia.org/wiki/File:Fiat_Punto_2012_5-door.JPG'],
+  ['citroen-c4', 'Citroën C4', 'Fabien1309', 'CC BY-SA 2.0 fr', 'https://creativecommons.org/licenses/by-sa/2.0/fr/', 'https://commons.wikimedia.org/wiki/File:Citroen_c4_face.jpg'],
+  ['citroen-xsara-1', 'Citroën Xsara Picasso', 'M 93', 'Public domain', '', 'https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_Xsara_Picasso_20090221_front.jpg'],
+  ['peugeot-307', 'Peugeot 307', 'Navigator84', 'CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/', 'https://commons.wikimedia.org/wiki/File:Peugeot_307_hatch_facelift_China_2012-04-15.JPG'],
+  ['ford-focus', 'Ford Focus', 'M 93', 'CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/', 'https://commons.wikimedia.org/wiki/File:Ford_Focus_II_(2004-2008)_front_MJ.JPG'],
+  ['ford-focus-blue', 'Ford Focus', 'Vauxford', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://commons.wikimedia.org/wiki/File:2005_Ford_Focus_Ghia_1.6_Front.jpg'],
+  ['ford-focus-4377', 'Ford Focus', 'M 93', 'Attribution only', 'https://commons.wikimedia.org/wiki/Template:Attribution', 'https://commons.wikimedia.org/wiki/File:Ford_Focus_II_front_20091212.jpg'],
+  ['red-ford-focus', 'Ford Focus', 'Navigator84', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://commons.wikimedia.org/wiki/File:Ford_Focus_II_sedan_2_China_2012-08-09.JPG'],
+  ['seat-ibiza-1', 'Seat Ibiza ST', 'Thomas doerfer', 'CC BY 3.0', 'https://creativecommons.org/licenses/by/3.0/', 'https://commons.wikimedia.org/wiki/File:Seat_Ibiza_6J_ST_1.4_Style_Candywei%C3%9F.JPG'],
+  ['ford-c-max', 'Ford C-Max', 'M 93', 'CC BY-SA 3.0 de', 'https://creativecommons.org/licenses/by-sa/3.0/de/', 'https://commons.wikimedia.org/wiki/File:Ford_C-Max_1.6_EcoBoost_Titanium_(II)_%E2%80%93_Frontansicht,_8._Mai_2011,_Velbert.jpg'],
+  ['ford-focus-1-1', 'Ford Focus', 'Rudolf Stricker', 'CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/', 'https://commons.wikimedia.org/wiki/File:Ford_Focus_front_20071228.jpg'],
+  ['ford-focus-4701', 'Ford Focus', 'Markus Säynevirta', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://commons.wikimedia.org/wiki/File:Ford_Focus_II_1.6_Ghia_4d_A_(NGL-850)_in_Haukilahti,_Espoo_(September_2019,_3).jpg'],
+  ['ford-focus-blaa-1', 'Ford Focus', 'Rudolf Stricker', 'CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/', 'https://commons.wikimedia.org/wiki/File:Ford_Focus_2_front_20071106.jpg'],
+  ['peugeot-7-personer', 'Peugeot 308 SW', 'M 93', 'Attribution only', 'https://commons.wikimedia.org/wiki/Template:Attribution', 'https://commons.wikimedia.org/wiki/File:Peugeot_308_SW_20090614_front.JPG']
+];
 
 /* ---------- Тексты по языкам ---------- */
 
@@ -147,6 +168,7 @@ var TEKST = {
       ],
       podval: { kontakt: 'Contact', adres: 'Address', telefon: 'Phone', pochta: 'Email', pomosh: 'Roadside assistance', avariya: 'Accidents and emergencies' },
       usl: { nav: 'Terms & conditions', h: 'Terms & conditions', lead: 'These conditions apply to every rental with Oricosta.com. By paying the rent, you accept them.', ceny: 'Fees', fb: 'Facebook' },
+      foto: { nav: 'Photo credits', h: 'Photo credits', lead: 'The cars in the photos are the same makes and models as in our fleet, but not our own cars: the pictures are for illustration. Your car may be a different colour or version. All photos come from Wikimedia Commons under free licences.', izm: 'Changes: background replaced with a studio backdrop, number plate covered. The edited images are shared under the same licence as the original.', avtor: 'Photo', lic: 'Licence', ist: 'Source' },
       yazyk: 'Language'
     }
   },
@@ -244,6 +266,7 @@ var TEKST = {
       ],
       podval: { kontakt: 'Kontakt', adres: 'Adresse', telefon: 'Telefon', pochta: 'Email', pomosh: 'Vejhjælp', avariya: 'Uheld og akut hjælp' },
       usl: { nav: 'Lejebetingelser', h: 'Vilkår og betingelser', lead: 'Betingelserne gælder for al leje hos Oricosta.com. Ved indbetaling af leje accepteres vores lejebetingelser.', ceny: 'Gebyrer', fb: 'Facebook' },
+      foto: { nav: 'Fotokreditering', h: 'Fotokreditering', lead: 'Bilerne på billederne er samme mærker og modeller som i vores bilpark, men ikke vores egne biler: billederne er til illustration. Din bil kan have en anden farve eller version. Alle fotos stammer fra Wikimedia Commons under frie licenser.', izm: 'Ændringer: baggrunden er erstattet med en studiebaggrund, nummerpladen er dækket. De redigerede billeder deles under samme licens som originalen.', avtor: 'Foto', lic: 'Licens', ist: 'Kilde' },
       yazyk: 'Sprog'
     }
   },
@@ -341,6 +364,7 @@ var TEKST = {
       ],
       podval: { kontakt: 'Contacto', adres: 'Dirección', telefon: 'Teléfono', pochta: 'Email', pomosh: 'Asistencia en carretera', avariya: 'Accidentes y emergencias' },
       usl: { nav: 'Términos y condiciones', h: 'Términos y condiciones', lead: 'Estas condiciones se aplican a todos los alquileres con Oricosta.com. Al pagar el alquiler, las aceptas.', ceny: 'Tarifas', fb: 'Facebook' },
+      foto: { nav: 'Créditos de las fotos', h: 'Créditos de las fotos', lead: 'Los coches de las fotos son de las mismas marcas y modelos que nuestra flota, pero no son nuestros coches: las imágenes son ilustrativas. Tu coche puede tener otro color o versión. Todas las fotos proceden de Wikimedia Commons con licencias libres.', izm: 'Cambios: fondo sustituido por un fondo de estudio y matrícula cubierta. Las imágenes editadas se comparten con la misma licencia que el original.', avtor: 'Foto', lic: 'Licencia', ist: 'Fuente' },
       yazyk: 'Idioma'
     }
   }
@@ -357,7 +381,7 @@ var TEKST = {
       id: id, name: T.klassy[id], brand: '', year: '', classes: [T.klassy[id]], types: [MODELI[id]],
       gear: id === 'automatic' ? T.gear : '', fuel: '', doors: '', bags: '',
       price: [c.red[0], c.red[0], c.red[0], c.red[0]], deposit: 0, specs: spec(), features: [],
-      photos: FOTO[id].map(function (f) { return M + 'park/' + f + '.webp'; })
+      photos: FOTO[id].map(function (f) { return M + 'park/' + f + '.webp' + MV; })
     };
   };
 
@@ -377,12 +401,12 @@ var TEKST = {
     },
     pomosh: '+34 914 522 912',
     facebook: 'https://www.facebook.com/profile.php?id=100088229002270',
-    glavnoeVideo: M + 'hero.mp4',
-    glavnoeVideoKadr: M + 'hero-poster.webp',
+    glavnoeVideo: M + 'hero.mp4' + MV,
+    glavnoeVideoKadr: M + 'hero-poster.webp' + MV,
     teksty: Object.assign({ brand: '', heroHint: '', podacha: '', kodTelefona: '+34' }, T.teksty),
     marki: ['Citroën', 'Fiat', 'Ford', 'Peugeot', 'Seat'],
     ryad: RYAD.map(function (r) {
-      return { name: T.klassy[r[0]], desc: T.opis[r[0]], price: CENY[r[0]].red[0], location: T.mesta[0], extra: 1, img: M + 'row/' + r[1] + '.webp', id: r[0] };
+      return { name: T.klassy[r[0]], desc: T.opis[r[0]], price: CENY[r[0]].red[0], location: T.mesta[0], extra: 1, img: M + 'row/' + r[1] + '.webp' + MV, id: r[0] };
     }),
     park: ['small', 'medium', 'family', 'automatic'].map(klass),
     mesta: [
@@ -395,6 +419,7 @@ var TEKST = {
     ceny: CENY,
     periody: PERIODY,
     dolgo: DOLGO,
-    info: T.info
+    info: T.info,
+    avtory: AVTORY
   };
 })();

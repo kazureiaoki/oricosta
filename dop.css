@@ -102,7 +102,7 @@ body.dop-in .header .header__ghost { opacity: 0; }
 .tiers { display: none; }
 
 /* шапка на страницах каталога, машины и условий: шаблон прячет её до анимации, которой там нет */
-html.dop-park .header, html.dop-car .header, html.dop-terms .header { visibility: visible; }
+html.dop-park .header, html.dop-car .header, html.dop-terms .header, html.dop-photos .header { visibility: visible; }
 /* тёмный кадр машины под шапкой на главной: белый текст */
 body.dop-dark .header { --pol: 0 !important; }
 
@@ -112,7 +112,7 @@ body.dop-dark .header { --pol: 0 !important; }
 .catalog .widget--main .widget__row { margin-top: auto; }
 
 /* страница условий */
-html.dop-terms main.page { display: none; }
+html.dop-terms main.page, html.dop-photos main.page { display: none; }
 .dop-terms { padding-top: 9rem; }
 .dop-terms .dop-wrap { max-width: 56rem; }
 .dop-terms__sec { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid rgba(0,0,0,.1); }
@@ -122,3 +122,12 @@ html.dop-terms main.page { display: none; }
 .dop-terms__list li::marker { color: rgba(0,0,0,.4); }
 .dop-terms__sub { margin: 2rem 0 .8rem; }
 @media (max-width: 47.99rem) { .dop-terms { padding-top: 7rem; } }
+
+/* авторы фотографий */
+.dop-credits__note { margin: 1rem 0 0; max-width: 46rem; }
+.dop-credits { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; gap: 0; }
+.dop-credits__item { display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; align-items: center; padding: 1.1rem 0; border-top: 1px solid rgba(0,0,0,.1); }
+.dop-credits__item img { width: 100%; height: auto; border-radius: .6rem; background: #eee; }
+.dop-credits__item p { margin: 0 0 .25rem; }
+.dop-credits__item a { text-decoration: underline; text-underline-offset: .15em; }
+@media (max-width: 47.99rem) { .dop-credits__item { grid-template-columns: 6rem 1fr; gap: 1rem; } }

@@ -4,7 +4,7 @@
 (function () {
   var S = window.SAJT, I = S.info, L = S.lang;
   var path = location.pathname;
-  var page = /[\\/]car[\\/]/.test(path) ? 'car' : /[\\/]park[\\/]/.test(path) ? 'park' : /[\\/]terms[\\/]/.test(path) ? 'terms' : 'home';
+  var page = /[\\/]car[\\/]/.test(path) ? 'car' : /[\\/]park[\\/]/.test(path) ? 'park' : /[\\/]terms[\\/]/.test(path) ? 'terms' : /[\\/]photos[\\/]/.test(path) ? 'photos' : 'home';
   document.documentElement.classList.add('dop-' + page);
   var locale = { en: 'en-GB', da: 'da-DK', es: 'es-ES' }[L];
   var KLASSY = ['small', 'medium', 'family', 'automatic'];
@@ -112,12 +112,13 @@
       '<a href="' + tel(K.telefon) + '">' + esc(K.telefon) + '</a><a href="mailto:' + esc(K.pochta) + '">' + esc(K.pochta) + '</a>' +
       '<a href="https://wa.me/' + K.whatsapp + '" target="_blank" rel="noopener">WhatsApp</a>' + fbLink() + '<span>' + esc(K.adres) + '</span><span class="is-dim">' + esc(K.chasy) + '</span></div>' +
       '<div class="t-body-sm"><p class="t-caption is-dim">' + esc(P.pomosh) + '</p><a href="' + tel(S.pomosh) + '">' + esc(S.pomosh) + '</a>' +
-      '<p class="t-caption is-dim dop-footer__gap">' + esc(P.avariya) + '</p><a href="tel:112">112</a>' + uslLink('dop-footer__gap') + '</div>' +
+      '<p class="t-caption is-dim dop-footer__gap">' + esc(P.avariya) + '</p><a href="tel:112">112</a>' + uslLink('dop-footer__gap') + fotoLink() + '</div>' +
       '</div><p class="t-caption is-dim dop-footer__copy">© ' + today.getFullYear() + ' ' + esc(S.nazvanie) + '</p></footer>';
   }
 
   function fbLink() { return S.facebook ? '<a href="' + S.facebook + '" target="_blank" rel="noopener">' + esc(I.usl.fb) + '</a>' : ''; }
   function uslLink(cls) { return '<a class="' + (cls || '') + '" href="' + langRoot + 'terms/index.html">' + esc(I.usl.nav) + '</a>'; }
+  function fotoLink() { return '<a class="is-dim" href="' + langRoot + 'photos/index.html">' + esc(I.foto.nav) + '</a>'; }
 
   /* страница условий аренды: все условия с оригинального сайта */
   function usloviya() {
@@ -135,10 +136,28 @@
       '</div></section>';
   }
 
+  /* ---------- авторы фотографий ---------- */
+
+  function avtorstvo() {
+    var F = I.foto;
+    var rows = S.avtory.map(function (a) {
+      var lic = a[4] ? '<a href="' + a[4] + '" target="_blank" rel="noopener license">' + esc(a[3]) + '</a>' : esc(a[3]);
+      return '<li class="dop-credits__item">' +
+        '<img src="' + root + 'media/park/' + a[0] + '.webp?v=5" alt="' + esc(a[1]) + '" loading="lazy" width="180" height="120">' +
+        '<div><p class="t-ui">' + esc(a[1]) + '</p>' +
+        '<p class="t-body-sm is-dim">' + esc(F.avtor) + ': ' + esc(a[2]) + ' · ' + esc(F.lic) + ': ' + lic + ' · ' +
+        '<a href="' + a[5] + '" target="_blank" rel="noopener">' + esc(F.ist) + ': Wikimedia Commons</a></p></div></li>';
+    }).join('');
+    return '<section class="dop-sec dop-terms" id="photos"><div class="dop-wrap">' +
+      '<h1 class="t-display dop-h">' + esc(F.h) + '</h1><p class="t-body dop-lead">' + esc(F.lead) + '</p>' +
+      '<p class="t-body-sm is-dim dop-credits__note">' + esc(F.izm) + '</p>' +
+      '<ul class="dop-credits">' + rows + '</ul></div></section>';
+  }
+
   /* ---------- выбор языка ---------- */
 
   function adresNa(l) {
-    var m = path.match(/\/(park|car|terms)\/[^/]*$/);
+    var m = path.match(/\/(park|car|terms|photos)\/[^/]*$/);
     var tail = m ? m[1] + '/index.html' : 'index.html';
     return (l === 'en' ? root : root + l + '/') + tail + location.search;
   }
@@ -222,13 +241,14 @@
   } else {
     zhdat('footer.footer', function (f) {
       var id = new URLSearchParams(location.search).get('c');
-      var html = page === 'terms' ? usloviya() : page === 'car' && S.ceny[id] ? ceny(id) + znat() : vklyucheno() + ceny() + znat();
+      var html = page === 'terms' ? usloviya() : page === 'photos' ? avtorstvo() : page === 'car' && S.ceny[id] ? ceny(id) + znat() : vklyucheno() + ceny() + znat();
       vstavit(html, f, true);
       if (page === 'terms') document.title = I.usl.h + ' · ' + S.nazvanie;
+      if (page === 'photos') document.title = I.foto.h + ' · ' + S.nazvanie;
       var cols = f.querySelectorAll('.footer__col');
       if (cols[0]) cols[0].insertAdjacentHTML('beforeend', yazyki());
       var last = cols[cols.length - 1];
-      if (last) last.insertAdjacentHTML('beforeend', fbLink() + uslLink());
+      if (last) last.insertAdjacentHTML('beforeend', fbLink() + uslLink() + fotoLink());
     });
   }
 })();
