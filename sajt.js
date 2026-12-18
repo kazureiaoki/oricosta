@@ -146,6 +146,7 @@ var TEKST = {
         ] }
       ],
       podval: { kontakt: 'Contact', adres: 'Address', telefon: 'Phone', pochta: 'Email', pomosh: 'Roadside assistance', avariya: 'Accidents and emergencies' },
+      usl: { nav: 'Terms & conditions', h: 'Terms & conditions', lead: 'These conditions apply to every rental with Oricosta.com. By paying the rent, you accept them.', ceny: 'Fees', fb: 'Facebook' },
       yazyk: 'Language'
     }
   },
@@ -242,6 +243,7 @@ var TEKST = {
         ] }
       ],
       podval: { kontakt: 'Kontakt', adres: 'Adresse', telefon: 'Telefon', pochta: 'Email', pomosh: 'Vejhjælp', avariya: 'Uheld og akut hjælp' },
+      usl: { nav: 'Lejebetingelser', h: 'Vilkår og betingelser', lead: 'Betingelserne gælder for al leje hos Oricosta.com. Ved indbetaling af leje accepteres vores lejebetingelser.', ceny: 'Gebyrer', fb: 'Facebook' },
       yazyk: 'Sprog'
     }
   },
@@ -338,6 +340,7 @@ var TEKST = {
         ] }
       ],
       podval: { kontakt: 'Contacto', adres: 'Dirección', telefon: 'Teléfono', pochta: 'Email', pomosh: 'Asistencia en carretera', avariya: 'Accidentes y emergencias' },
+      usl: { nav: 'Términos y condiciones', h: 'Términos y condiciones', lead: 'Estas condiciones se aplican a todos los alquileres con Oricosta.com. Al pagar el alquiler, las aceptas.', ceny: 'Tarifas', fb: 'Facebook' },
       yazyk: 'Idioma'
     }
   }
@@ -373,6 +376,7 @@ var TEKST = {
       chasy: T.chasy
     },
     pomosh: '+34 914 522 912',
+    facebook: 'https://www.facebook.com/profile.php?id=100088229002270',
     glavnoeVideo: M + 'hero.mp4',
     glavnoeVideoKadr: M + 'hero-poster.webp',
     teksty: Object.assign({ brand: '', heroHint: '', podacha: '', kodTelefona: '+34' }, T.teksty),

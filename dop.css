@@ -100,3 +100,25 @@ body.dop-in .header .header__ghost { opacity: 0; }
 /* на карточке машины шаблон показывает 4 одинаковые цены по длительности:
    вместо них ниже таблица цен по сезонам */
 .tiers { display: none; }
+
+/* шапка на страницах каталога, машины и условий: шаблон прячет её до анимации, которой там нет */
+html.dop-park .header, html.dop-car .header, html.dop-terms .header { visibility: visible; }
+/* тёмный кадр машины под шапкой на главной: белый текст */
+body.dop-dark .header { --pol: 0 !important; }
+
+/* карточка класса в ряду машин: высота по содержимому, текст не вылезает */
+.catalog .widgets { height: auto; min-height: min(180px, 18.8svh); align-items: stretch; }
+.catalog .widget--main { justify-content: flex-start; }
+.catalog .widget--main .widget__row { margin-top: auto; }
+
+/* страница условий */
+html.dop-terms main.page { display: none; }
+.dop-terms { padding-top: 9rem; }
+.dop-terms .dop-wrap { max-width: 56rem; }
+.dop-terms__sec { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid rgba(0,0,0,.1); }
+.dop-terms__sec h2 { margin: 0 0 1.2rem; }
+.dop-terms__sec p { margin: 0 0 .9rem; max-width: 46rem; }
+.dop-terms__list { margin: 0; padding-left: 1.4rem; display: grid; gap: .8rem; max-width: 46rem; }
+.dop-terms__list li::marker { color: rgba(0,0,0,.4); }
+.dop-terms__sub { margin: 2rem 0 .8rem; }
+@media (max-width: 47.99rem) { .dop-terms { padding-top: 7rem; } }

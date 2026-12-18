@@ -4,7 +4,8 @@
 (function () {
   var S = window.SAJT, I = S.info, L = S.lang;
   var path = location.pathname;
-  var page = /[\\/]car[\\/]/.test(path) ? 'car' : /[\\/]park[\\/]/.test(path) ? 'park' : 'home';
+  var page = /[\\/]car[\\/]/.test(path) ? 'car' : /[\\/]park[\\/]/.test(path) ? 'park' : /[\\/]terms[\\/]/.test(path) ? 'terms' : 'home';
+  document.documentElement.classList.add('dop-' + page);
   var locale = { en: 'en-GB', da: 'da-DK', es: 'es-ES' }[L];
   var KLASSY = ['small', 'medium', 'family', 'automatic'];
 
@@ -18,7 +19,7 @@
   var CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M13.85 3.65a.5.5 0 0 1 0 .7l-7 7a.5.5 0 0 1-.7 0l-3.5-3.5a.5.5 0 1 1 .7-.7L6.5 10.29l6.65-6.64a.5.5 0 0 1 .7 0z"/></svg>';
 
   /* корень сайта относительно текущей страницы */
-  var root = document.querySelector('script[src$="dop.js"]').getAttribute('src').replace(/dop\.js$/, '');
+  var root = document.querySelector('script[src*="dop.js"]').getAttribute('src').replace(/dop\.js.*$/, '');
   var langRoot = L === 'en' ? root : root + L + '/';
 
   /* ---------- блоки ---------- */
@@ -109,16 +110,35 @@
       '<div><p class="t-statement">' + esc(S.nazvanie) + '</p><p class="t-body-sm is-dim">' + esc(S.chto) + '</p>' + yazyki() + '</div>' +
       '<div class="t-body-sm"><p class="t-caption is-dim">' + esc(P.kontakt) + '</p>' +
       '<a href="' + tel(K.telefon) + '">' + esc(K.telefon) + '</a><a href="mailto:' + esc(K.pochta) + '">' + esc(K.pochta) + '</a>' +
-      '<a href="https://wa.me/' + K.whatsapp + '" target="_blank" rel="noopener">WhatsApp</a><span>' + esc(K.adres) + '</span><span class="is-dim">' + esc(K.chasy) + '</span></div>' +
+      '<a href="https://wa.me/' + K.whatsapp + '" target="_blank" rel="noopener">WhatsApp</a>' + fbLink() + '<span>' + esc(K.adres) + '</span><span class="is-dim">' + esc(K.chasy) + '</span></div>' +
       '<div class="t-body-sm"><p class="t-caption is-dim">' + esc(P.pomosh) + '</p><a href="' + tel(S.pomosh) + '">' + esc(S.pomosh) + '</a>' +
-      '<p class="t-caption is-dim dop-footer__gap">' + esc(P.avariya) + '</p><a href="tel:112">112</a></div>' +
+      '<p class="t-caption is-dim dop-footer__gap">' + esc(P.avariya) + '</p><a href="tel:112">112</a>' + uslLink('dop-footer__gap') + '</div>' +
       '</div><p class="t-caption is-dim dop-footer__copy">© ' + today.getFullYear() + ' ' + esc(S.nazvanie) + '</p></footer>';
+  }
+
+  function fbLink() { return S.facebook ? '<a href="' + S.facebook + '" target="_blank" rel="noopener">' + esc(I.usl.fb) + '</a>' : ''; }
+  function uslLink(cls) { return '<a class="' + (cls || '') + '" href="' + langRoot + 'terms/index.html">' + esc(I.usl.nav) + '</a>'; }
+
+  /* страница условий аренды: все условия с оригинального сайта */
+  function usloviya() {
+    var R = I.razdely, U = I.usl;
+    var blok = function (r) {
+      return '<section class="dop-terms__sec"><h2 class="t-statement">' + esc(r.h) + '</h2>' +
+        (r.p.length > 3 ? '<ol class="dop-terms__list">' + r.p.map(function (t) { return '<li class="t-body">' + esc(t) + '</li>'; }).join('') + '</ol>'
+          : r.p.map(function (t) { return '<p class="t-body">' + esc(t) + '</p>'; }).join('')) +
+        (r.tabl ? '<h3 class="t-ui dop-terms__sub">' + esc(U.ceny) + '</h3><dl class="dop-fees">' + r.tabl.map(function (f) { return '<div><dt class="t-body-sm">' + esc(f[0]) + '</dt><dd class="t-ui">' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' : '') +
+        '</section>';
+    };
+    return '<section class="dop-sec dop-terms" id="terms"><div class="dop-wrap">' +
+      '<h1 class="t-display dop-h">' + esc(U.h) + '</h1><p class="t-body dop-lead">' + esc(U.lead) + '</p>' +
+      [R[2], R[0], R[1], R[3]].map(blok).join('') +
+      '</div></section>';
   }
 
   /* ---------- выбор языка ---------- */
 
   function adresNa(l) {
-    var m = path.match(/\/(park|car)\/[^/]*$/);
+    var m = path.match(/\/(park|car|terms)\/[^/]*$/);
     var tail = m ? m[1] + '/index.html' : 'index.html';
     return (l === 'en' ? root : root + l + '/') + tail + location.search;
   }
@@ -176,8 +196,24 @@
       /* над нашими блоками шапке нужен фон, как на страницах каталога */
       var blok = document.querySelector('.dop');
       var proverit = function () { document.body.classList.toggle('dop-in', blok.getBoundingClientRect().top < 80); };
-      window.addEventListener('scroll', proverit, { passive: true });
-      proverit();
+      /* когда тёмный кадр машины закрывает шапку целиком, текст шапки делаем белым */
+      var temno = function () {
+        var w = window.innerWidth, on = false;
+        document.querySelectorAll('.stage .car.media').forEach(function (m) {
+          var r = m.getBoundingClientRect();
+          if (r.top <= 4 && r.bottom >= 90 && r.left <= w * 0.08 && r.right >= w * 0.92) on = true;
+        });
+        var wd = document.querySelector('.catalog .widgets');
+        if (wd && wd.getBoundingClientRect().top < 100) on = false;
+        document.body.classList.toggle('dop-dark', on && !document.body.classList.contains('dop-in'));
+      };
+      var tik = false;
+      window.addEventListener('scroll', function () {
+        proverit();
+        if (!tik) { tik = true; requestAnimationFrame(function () { tik = false; temno(); }); }
+      }, { passive: true });
+      window.addEventListener('resize', temno);
+      proverit(); temno();
       if (location.hash) {
         var t = document.querySelector(location.hash);
         if (t) setTimeout(function () { t.scrollIntoView(); }, 300);
@@ -186,10 +222,13 @@
   } else {
     zhdat('footer.footer', function (f) {
       var id = new URLSearchParams(location.search).get('c');
-      var html = page === 'car' && S.ceny[id] ? ceny(id) + znat() : vklyucheno() + ceny() + znat();
+      var html = page === 'terms' ? usloviya() : page === 'car' && S.ceny[id] ? ceny(id) + znat() : vklyucheno() + ceny() + znat();
       vstavit(html, f, true);
-      var col = f.querySelector('.footer__col');
-      if (col) col.insertAdjacentHTML('beforeend', yazyki());
+      if (page === 'terms') document.title = I.usl.h + ' · ' + S.nazvanie;
+      var cols = f.querySelectorAll('.footer__col');
+      if (cols[0]) cols[0].insertAdjacentHTML('beforeend', yazyki());
+      var last = cols[cols.length - 1];
+      if (last) last.insertAdjacentHTML('beforeend', fbLink() + uslLink());
     });
   }
 })();
