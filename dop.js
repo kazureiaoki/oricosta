@@ -143,7 +143,7 @@
     var rows = S.avtory.map(function (a) {
       var lic = a[4] ? '<a href="' + a[4] + '" target="_blank" rel="noopener license">' + esc(a[3]) + '</a>' : esc(a[3]);
       return '<li class="dop-credits__item">' +
-        '<img src="' + root + 'media/park/' + a[0] + '.webp?v=5" alt="' + esc(a[1]) + '" loading="lazy" width="180" height="120">' +
+        '<img src="' + root + 'media/park/' + a[0] + '.webp?v=6" alt="' + esc(a[1]) + '" loading="lazy" width="180" height="120">' +
         '<div><p class="t-ui">' + esc(a[1]) + '</p>' +
         '<p class="t-body-sm is-dim">' + esc(F.avtor) + ': ' + esc(a[2]) + ' · ' + esc(F.lic) + ': ' + lic + ' · ' +
         '<a href="' + a[5] + '" target="_blank" rel="noopener">' + esc(F.ist) + ': Wikimedia Commons</a></p></div></li>';

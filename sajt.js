@@ -4,7 +4,7 @@
 
 /* Папка media рядом с этим файлом: пути работают с любой страницы */
 var M = document.currentScript.src.replace(/sajt\.js[^/]*$/, '') + 'media/';
-var MV = '?v=5';
+var MV = '?v=6';
 var LANG = (location.pathname.match(/\/(da|es)\//) || [])[1] || 'en';
 
 /* ---------- Общее для всех языков ---------- */
